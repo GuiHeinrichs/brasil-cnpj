@@ -360,31 +360,3 @@ export const NOME_FAQ = [
       "Porque acentos e cedilha revelam problemas de codificação que passam despercebidos com massa em inglês: colunas com collation errada, truncamento no meio de um caractere multibyte, ordenação alfabética que coloca Á depois de Z, normalização inconsistente em buscas. Uma massa brasileira realista expõe esses casos cedo.",
   },
 ] as const;
-
-export const NICK_FAQ = [
-  {
-    question: "Para que serve um gerador de usernames em testes?",
-    answer:
-      "Para popular cadastros que exigem um identificador público único — perfis, contas de demonstração, ambientes de homologação de redes internas. Diferente do nome da pessoa, o username tem regras próprias de tamanho e de caracteres permitidos, e testar isso pede uma massa específica.",
-  },
-  {
-    question: "Quais estilos estão disponíveis?",
-    answer:
-      "Limpo, em que duas palavras são concatenadas com iniciais maiúsculas; com números ao final; leet, com letras substituídas por algarismos parecidos; e com underscore separando as palavras. Cada estilo exercita um conjunto diferente de caracteres na validação.",
-  },
-  {
-    question: "Por que testar usernames com números e underscore?",
-    answer:
-      "Porque as regras variam muito entre plataformas: algumas proíbem underscore no início, outras limitam a quantidade de algarismos, outras recusam nomes só numéricos. Gerar as quatro variações de uma vez cobre os casos que um formulário precisa aceitar ou rejeitar de forma consistente.",
-  },
-  {
-    question: "O que é o estilo leet?",
-    answer:
-      "É uma convenção de escrita surgida em fóruns da internet em que certas letras são trocadas por algarismos visualmente parecidos: A vira 4, E vira 3, I vira 1, O vira 0 e S vira 5. Em testes ele é útil porque produz strings mistas de letras e números com aparência de nome, boas para exercitar validações.",
-  },
-  {
-    question: "O username gerado está disponível em alguma plataforma?",
-    answer:
-      "A ferramenta apenas sugere combinações e não consulta serviço nenhum. Se a intenção for usar o nome de verdade em algum lugar, é preciso conferir a disponibilidade na própria plataforma.",
-  },
-] as const;

@@ -10,6 +10,7 @@ import { TOOLS } from "@/lib/tools";
  * um lastmod que muda sozinho é ignorado pelo Google.
  */
 const TOOLS_UPDATED = "2026-09-14";
+const HOME_UPDATED = "2026-12-26";
 const PAGES_UPDATED: Record<string, string> = {
   "/guias": "2026-09-14",
   "/sobre": "2026-09-14",
@@ -25,7 +26,7 @@ function iso(date: string): Date {
 export default function sitemap(): MetadataRoute.Sitemap {
   const tools = TOOLS.map((tool) => ({
     url: tool.href === "/" ? SITE_URL : `${SITE_URL}${tool.href}`,
-    lastModified: iso(TOOLS_UPDATED),
+    lastModified: iso(tool.href === "/" ? HOME_UPDATED : TOOLS_UPDATED),
     changeFrequency: "monthly" as const,
     priority: tool.href === "/" ? 1 : 0.9,
   }));

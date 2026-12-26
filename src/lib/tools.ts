@@ -8,7 +8,7 @@ export const TOOL_CATEGORIES = [
   {
     id: "dados",
     label: "Pessoas & Dados",
-    hint: "Fichas completas, nomes e usernames",
+    hint: "Fichas completas e nomes",
   },
   { id: "veiculos", label: "Veículos", hint: "RENAVAM e placas" },
   { id: "outros", label: "Outros", hint: "CEP por faixa oficial" },
@@ -113,14 +113,6 @@ export const TOOLS = [
     href: "/gerador-de-nomes",
     category: "dados",
     blurb: "Nomes brasileiros por sexo, em lote.",
-  },
-  {
-    id: "nicks",
-    label: "Nicks",
-    name: "Gerador de Nicks",
-    href: "/gerador-de-nicks",
-    category: "dados",
-    blurb: "Apelidos e usernames com estilos (leet, números, underscore).",
   },
 ] as const;
 

@@ -22,7 +22,6 @@ Suíte gratuita de geradores, validadores e formatadores de documentos e dados b
 | Pessoas | `/gerador-de-pessoas` | ficha completa coerente por UF |
 | Empresas | `/gerador-de-empresas` | razão social, CNPJ, porte e endereço |
 | Nomes | `/gerador-de-nomes` | prenomes e sobrenomes brasileiros |
-| Usernames | `/gerador-de-nicks` | identificadores públicos para testes |
 
 Além das ferramentas, o site publica [guias técnicos](https://batecarimbo.com.br/guias) sobre validação de documentos brasileiros: módulo 11, CNPJ alfanumérico, validação em JavaScript, Python, Java, C# e SQL, regex, massa de dados de teste e LGPD.
 

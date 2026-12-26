@@ -26,7 +26,7 @@ type ListPanelProps = {
   resultsLabel: (count: number) => string;
   emptyDisplay: string;
   maxBatch: number;
-  /** Exibe os resultados em fonte monoespaçada (nicks, códigos). */
+  /** Exibe os resultados em fonte monoespaçada (códigos). */
   mono?: boolean;
   selects?: GeneratorSelect[];
   generate: (options: {

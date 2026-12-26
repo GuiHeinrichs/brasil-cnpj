@@ -24,6 +24,12 @@ const nextConfig: NextConfig = {
         destination: "/gerador-de-empresas",
         permanent: true,
       },
+      // Ferramenta removida em dez/2026 — fugia do tema do site (documentos).
+      {
+        source: "/gerador-de-nicks",
+        destination: "/gerador-de-pessoas",
+        permanent: true,
+      },
     ];
   },
 };

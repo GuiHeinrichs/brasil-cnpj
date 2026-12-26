@@ -4,6 +4,7 @@ import { DocsSection } from "@/components/cnpj/docs-section";
 import { FormatterPanel } from "@/components/cnpj/formatter-panel";
 import { GeneratorPanel } from "@/components/cnpj/generator-panel";
 import { ValidatorPanel } from "@/components/cnpj/validator-panel";
+import { GuidesSection } from "@/components/guides-section";
 import { JsonLd } from "@/components/json-ld";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -115,6 +116,10 @@ export default function Home() {
 
       <div className="mt-14">
         <ToolsSection exclude="cnpj" />
+      </div>
+
+      <div className="mt-14">
+        <GuidesSection />
       </div>
 
       <SiteFooter />

@@ -9,7 +9,7 @@ import type { ToolId } from "@/lib/tools";
  *
  * Cada ferramenta tem o seu texto escrito à mão, e não uma frase-molde com o
  * substantivo trocado. Isso evita dois defeitos: erro de concordância e, pior,
- * afirmar que documentos sem dígito verificador (placa, CEP, nome, username)
+ * afirmar que documentos sem dígito verificador (placa, CEP, nome)
  * têm "dígitos verificadores corretos" — o que a própria página desmente
  * poucos parágrafos abaixo.
  */
@@ -98,13 +98,6 @@ const NOTICES: Record<ToolId, React.ReactNode> = {
       sobrenomes brasileiros combinados ao acaso, para popular ambientes de
       teste. Não há consulta a cadastro nenhum e um nome isolado não identifica
       ninguém.
-    </>
-  ),
-  nicks: (
-    <>
-      Os usernames gerados aqui são <Strong>fictícios</Strong>, feitos para
-      popular cadastros de teste. A ferramenta não verifica disponibilidade em
-      plataforma alguma.
     </>
   ),
 };

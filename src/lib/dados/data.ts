@@ -157,16 +157,3 @@ export const FANTASY_SUFFIXES = [
   "Center", "Express", "Soluções", "Tech", "Group", "Store", "Lab", "Hub",
   "Brasil", "Mais", "Care", "Place", "Line", "Print", "Net", "Fácil",
 ] as const;
-
-export const NICK_ADJECTIVES = [
-  "Dark", "Mega", "Ultra", "Pro", "Cyber", "Neon", "Turbo", "Shadow", "Ghost",
-  "Royal", "Epic", "Wild", "Toxic", "Frozen", "Crazy", "Silent", "Rapid",
-  "Savage", "Noble", "Mystic", "Lunar", "Solar", "Iron", "Golden", "Crimson",
-] as const;
-
-export const NICK_NOUNS = [
-  "Wolf", "Dragon", "Phoenix", "Ninja", "Tiger", "Falcon", "Viper", "Hunter",
-  "Knight", "Raven", "Storm", "Blade", "Fox", "Lion", "Sniper", "Reaper",
-  "Titan", "Hawk", "Panther", "Cobra", "Demon", "Samurai", "Warrior", "Ranger",
-  "Pixel",
-] as const;
