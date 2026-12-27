@@ -16,7 +16,7 @@ const PAGES_UPDATED: Record<string, string> = {
   "/sobre": "2026-09-14",
   "/contato": "2026-09-14",
   "/termos": "2026-09-14",
-  "/privacidade": "2026-09-14",
+  "/privacidade": "2026-12-26",
 };
 
 function iso(date: string): Date {

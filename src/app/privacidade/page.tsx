@@ -7,7 +7,7 @@ import { AUTHOR, CONTACT_EMAIL, SITE_NAME, SITE_URL } from "@/lib/site";
 
 const PAGE_TITLE = "Política de Privacidade";
 const PAGE_DESCRIPTION = `Como o ${SITE_NAME} trata dados, cookies e publicidade (Google AdSense), em conformidade com a LGPD.`;
-const LAST_UPDATED = "14 de setembro de 2026";
+const LAST_UPDATED = "26 de dezembro de 2026";
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,
@@ -116,6 +116,19 @@ export default function PoliticaDePrivacidade() {
             ao acessar qualquer site (como endereço IP e tipo de navegador),
             usadas por nossos provedores de hospedagem e publicidade para
             funcionamento e segurança.
+          </p>
+          <p>
+            Também medimos a audiência com o{" "}
+            <ExternalLink href="https://vercel.com/docs/analytics/privacy-policy">
+              Vercel Web Analytics
+            </ExternalLink>
+            . A cada página vista, ele registra o horário, o endereço da página,
+            o site de origem, a localização aproximada (país, região e cidade), o
+            tipo de dispositivo, o sistema operacional e o navegador. Segundo a
+            Vercel, a ferramenta não usa cookies de terceiros: reconhece a visita
+            por um código derivado da própria requisição, e a sessão é descartada
+            após 24 horas. Os documentos que você gera, valida ou cola nas
+            ferramentas não fazem parte dessa medição.
           </p>
         </Section>
 

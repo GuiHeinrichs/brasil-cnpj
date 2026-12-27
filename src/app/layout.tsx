@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
 import Script from "next/script";
@@ -117,6 +118,7 @@ export default function RootLayout({
           <Toaster richColors closeButton />
           <CookieBanner />
         </ThemeProvider>
+        <Analytics />
         {ADSENSE_CLIENT && (
           // beforeInteractive: o Next injeta o script dentro do <head>, exatamente
           // como o AdSense pede no método "Snippet de código do AdSense".

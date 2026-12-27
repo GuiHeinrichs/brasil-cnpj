@@ -43,7 +43,7 @@ O cálculo do dígito verificador segue o **módulo 11**, com conversão ASCII �
 - Tailwind CSS 4
 - [shadcn/ui](https://ui.shadcn.com) sobre [Base UI](https://base-ui.com)
 
-Tudo roda no navegador: não há backend, banco de dados nem chamada de API. Nenhum dado gerado sai da máquina de quem usa.
+Tudo roda no navegador: não há backend próprio nem banco de dados. Nenhum dado gerado sai da máquina de quem usa. A audiência é medida com o Vercel Web Analytics, que registra as páginas vistas, não os dados das ferramentas.
 
 ## Desenvolvimento
 
