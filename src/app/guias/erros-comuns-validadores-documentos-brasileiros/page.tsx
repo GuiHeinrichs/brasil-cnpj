@@ -407,6 +407,61 @@ cnpj  CHAR(14) NOT NULL CHECK (cnpj ~ '^[0-9A-Z]{12}[0-9]{2}$')`}
         .
       </p>
 
+      <h2>Erros que nós mesmos publicamos</h2>
+      <p>
+        Este site também errou. Os quatro casos abaixo estiveram no ar, estão no
+        histórico público do{" "}
+        <a href="https://github.com/GuiHeinrichs/brasil-cnpj">repositório</a> e
+        têm algo em comum: <strong>nenhum era erro de cálculo</strong>. A função
+        estava certa; o que estava errado era o exemplo, a tabela ou a frase em
+        volta dela, que teste unitário nenhum cobria.
+      </p>
+      <h3>Um exemplo de RG que o próprio validador recusava</h3>
+      <p>
+        De 13 de junho a 14 de setembro de 2026, o campo do validador de RG
+        sugeria <code>12.345.678-9</code>. No padrão da SSP-SP, a base{" "}
+        <code>12345678</code> tem dígito 2, não 9: quem copiasse a sugestão
+        recebia &ldquo;dígito inválido&rdquo;. O número foi escrito porque{" "}
+        <em>parecia</em> um RG. Hoje o exemplo é <code>12.345.678-2</code>.
+      </p>
+      <h3>E-mails fictícios em domínios de verdade</h3>
+      <p>
+        No mesmo período, as fichas de pessoas combinavam nome e sobrenome
+        sorteados com <code>gmail.com</code>, <code>hotmail.com</code>,{" "}
+        <code>uol.com.br</code> e outros provedores reais. O CPF era fictício,
+        mas o endereço podia pertencer a alguém, e um ambiente de homologação com
+        envio ligado escreveria para essa pessoa. As fichas passaram a usar
+        domínios reservados para teste, como <code>example.com</code> e{" "}
+        <code>exemplo.test</code>.
+      </p>
+      <h3>Uma natureza jurídica extinta</h3>
+      <p>
+        O gerador de empresas sorteava <code>EIRELI</code> entre os tipos
+        societários, cinco anos depois de a Lei 14.195/2021 ter transformado as
+        existentes em sociedades limitadas. Tabela copiada para dentro do código
+        não avisa quando a norma muda. Vale anotar ao lado dela a fonte e a data
+        da última conferência.
+      </p>
+      <h3>&ldquo;Onze&rdquo; sequências repetidas de CPF</h3>
+      <p>
+        O guia de{" "}
+        <a href="/guias/validar-cpf-cnpj-javascript-typescript">
+          validação em JavaScript
+        </a>{" "}
+        falava em onze sequências repetidas, enquanto este aqui dizia dez. São
+        dez, uma para cada algarismo; onze é a quantidade de posições do CPF. O
+        engano ficou no ar de setembro a 26 de dezembro de 2026, quando foi
+        corrigido.
+      </p>
+      <h3>O que mudaríamos no processo</h3>
+      <p>
+        Exemplo publicado é código e merece teste. Uma verificação que percorre
+        os números sugeridos nos formulários e na documentação, passa cada um
+        pelo validador e confere o resultado esperado teria apontado o caso do RG
+        no primeiro dia. Para os exemplos que devem falhar, registre isso
+        explicitamente, ou alguém vai &ldquo;corrigi-los&rdquo; depois.
+      </p>
+
       <h2>Uma suíte mínima de testes</h2>
       <p>
         Nove dos dez defeitos acima morrem com uma tabela de casos. O que ela

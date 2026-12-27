@@ -167,10 +167,10 @@ export function modulo11(base: string, pesos: number[]): number {
         reiniciam.
       </p>
 
-      <h3>Rejeitar as onze sequências repetidas</h3>
+      <h3>Rejeitar as dez sequências repetidas</h3>
       <p>
         Antes de calcular qualquer coisa, elimine <code>00000000000</code>,{" "}
-        <code>11111111111</code> e as outras nove. Esses números passam no módulo
+        <code>11111111111</code> e as outras oito. Esses números passam no módulo
         11 legitimamente — a matemática não tem como separá-los dos demais — e a Receita
         não os emite. Aparecem em produção o tempo todo porque são o que alguém
         digita quando quer pular o campo.
@@ -188,7 +188,7 @@ CPF_REPETIDO.test("12345678909"); // false → seguir para o cálculo`}
       <p>
         O grupo <code>(\d)</code> captura o primeiro algarismo e{" "}
         <code>\1{"{10}"}</code> exige mais dez ocorrências do mesmo caractere.
-        Uma lista fixa com as onze strings também funciona, mas envelhece pior
+        Uma lista fixa com as dez strings também funciona, mas envelhece pior
         quando você precisar da mesma ideia para o CNPJ, que tem quatorze
         posições.
       </p>

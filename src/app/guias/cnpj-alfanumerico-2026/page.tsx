@@ -220,6 +220,105 @@ isValidCnpj("12.ABC.345/01DE-34"); // false`}
         .
       </p>
 
+      <h2>Testamos: quais bibliotecas de npm já aceitam o formato novo</h2>
+      <p>
+        Em 26 de dezembro de 2026, passamos os mesmos números por oito pacotes de
+        npm que validam CNPJ, mais a versão 1 do <code>cpf-cnpj-validator</code>,
+        que ainda pode estar presa no lockfile de projetos antigos. Foram mil
+        CNPJs numéricos e mil alfanuméricos, cada grupo com máscara, sem máscara
+        e com o último dígito alterado de propósito; os alfanuméricos também
+        foram testados em minúsculas.
+      </p>
+      <DataTable
+        caption="Resultado por pacote, na configuração padrão, salvo indicação"
+        headers={["Pacote", "Versão", "Aceita alfanumérico", "Com máscara", "Em minúsculas"]}
+        rows={[
+          ["cpf-cnpj-validator", "2.1.2", "Sim", "Sim", "Sim"],
+          ["cpf-cnpj-validator", "1.0.3", "Não", "—", "—"],
+          ["@brazilian-utils/brazilian-utils", "2.5.0", "Só com version: 2", "Sim", "Sim"],
+          ["@fnando/cnpj", "2.0.0", "Sim", "Sim", "Sim"],
+          ["validation-br", "2.10.0", "Sim", "Sim", "Sim"],
+          ["js-brasil", "2.8.0", "Sim", "Sim", "Não"],
+          ["validator (isTaxID, pt-BR)", "13.15.35", "Sim", "Não", "Sim"],
+          ["cnpj", "5.1.1", "Sim", "Sim", "Não"],
+          ["br-validations", "0.3.1", "Não", "—", "—"],
+        ]}
+      />
+      <p>
+        Não houve meio-termo: cada configuração aceitou os mil alfanuméricos ou
+        nenhum. Todas aceitaram os mil numéricos sem máscara e nenhuma deixou
+        passar um dígito alterado. A diferença está nas bordas:
+      </p>
+      <ul>
+        <li>
+          <strong>Atualizar pode não bastar.</strong> O{" "}
+          <code>brazilian-utils</code> atual continua recusando letras até você
+          passar <code>{"{ version: 2 }"}</code>. Quem só subiu a versão do pacote
+          segue rejeitando empresas novas.
+        </li>
+        <li>
+          <strong>Uma versão presa recusa em silêncio.</strong> O{" "}
+          <code>cpf-cnpj-validator</code> 1.0.3 não lança erro: responde{" "}
+          <code>false</code>, igual a um CNPJ digitado errado. Confira com{" "}
+          <code>npm ls cpf-cnpj-validator</code>, porque a versão antiga pode vir
+          de uma dependência.
+        </li>
+        <li>
+          <strong>Normalize antes de validar.</strong> O <code>validator</code>{" "}
+          recusou CNPJ com máscara, inclusive o numérico, e <code>cnpj</code> e{" "}
+          <code>js-brasil</code> recusaram letras minúsculas. Remover a máscara e
+          aplicar <code>toUpperCase()</code> antes da chamada elimina as duas
+          diferenças.
+        </li>
+      </ul>
+      <p>
+        O script abaixo repete a parte principal do teste. Troque os pacotes pelos
+        do seu projeto:
+      </p>
+      <CodeBlock
+        language="JavaScript — Node.js"
+        caption="npm i cpf-cnpj-validator@2.1.2 @brazilian-utils/brazilian-utils@2.5.0 validator@13.15.35 — salve como teste.cjs."
+        code={`const { cnpj } = require("cpf-cnpj-validator");
+const { isValidCnpj } = require("@brazilian-utils/brazilian-utils");
+const validator = require("validator");
+
+const LETRAS = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+
+function digito(base) {
+  let soma = 0;
+  for (let i = 0; i < base.length; i++) {
+    const peso = 2 + ((base.length - 1 - i) % 8);
+    soma += (base.charCodeAt(i) - 48) * peso;
+  }
+  const resto = soma % 11;
+  return resto < 2 ? 0 : 11 - resto;
+}
+
+function gerar() {
+  let base = "";
+  while (base.length < 12) base += LETRAS[Math.floor(Math.random() * 36)];
+  base += digito(base);
+  return base + digito(base);
+}
+
+const casos = Array.from({ length: 1000 }, gerar);
+const validadores = {
+  "cpf-cnpj-validator": (v) => cnpj.isValid(v),
+  "brazilian-utils (padrão)": (v) => isValidCnpj(v),
+  "brazilian-utils (version: 2)": (v) => isValidCnpj(v, { version: 2 }),
+  "validator": (v) => validator.isTaxID(v, "pt-BR"),
+};
+
+for (const [nome, validar] of Object.entries(validadores)) {
+  console.log(nome, casos.filter(validar).length, "de", casos.length);
+}`}
+      />
+      <p>
+        É um retrato daquela data, não um ranking: medimos só a aceitação de CNPJ,
+        não a qualidade geral dos pacotes, e a versão seguinte de qualquer um deles
+        pode mudar a linha correspondente.
+      </p>
+
       <h2>Mensagens de erro que vale separar</h2>
       <p>
         Um booleano resolve a validação, mas atende mal quem está digitando. Com

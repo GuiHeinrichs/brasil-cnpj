@@ -313,6 +313,56 @@ assert gerar_massa(50) == gerar_massa(50)  # determinismo verificado no próprio
         determinismo em ilusão.
       </p>
 
+      <h2>Medimos: quando a massa aleatória começa a repetir documentos</h2>
+      <p>
+        Um seed com coluna <code>UNIQUE</code> que falha de vez em quando costuma
+        ter esta causa: o gerador sorteou o mesmo CPF duas vezes. Para saber a
+        partir de que volume isso importa, rodamos os geradores deste site em
+        lotes crescentes, em 26 de dezembro de 2026. Foram vinte lotes de cada
+        tamanho até cem mil registros e um lote único de um milhão.
+      </p>
+      <DataTable
+        caption="Documentos repetidos por lote (média)"
+        headers={["Como o número é sorteado", "10 mil", "100 mil", "1 milhão"]}
+        rows={[
+          ["CPF, qualquer região", "0", "5,2", "537"],
+          ["CPF, uma região fiscal", "0,4", "50,7", "5.056"],
+          ["CNPJ numérico, só matriz (0001)", "0,4", "50,6", "5.005"],
+          ["CNPJ numérico, ordem livre", "0", "0", "0"],
+        ]}
+      />
+      <p>
+        Com mil registros, nenhum dos vinte lotes teve repetição. Com dez mil CPFs
+        de um único estado, 6 dos 20 tiveram: é o teste que falha às vezes e passa
+        quando alguém roda de novo. O motivo é o tamanho do espaço. O CPF tem nove
+        algarismos livres; fixar a região tira um deles, e fixar a ordem{" "}
+        <code>0001</code> deixa só os oito da raiz do CNPJ. A quantidade esperada
+        de repetições é cerca de <code>n² ÷ (2 × N)</code>, em que <code>n</code>{" "}
+        é o tamanho do lote e <code>N</code> o total de bases possíveis.
+      </p>
+      <p>
+        Na prática, a partir de alguns milhares de registros, guarde os números já
+        emitidos em um <code>Set</code> e sorteie de novo quando repetir, ou derive
+        a base de um contador, que não repete nunca.
+      </p>
+      <h3>Trocar um dígito nem sempre invalida o CPF</h3>
+      <p>
+        O outro lado da massa são os casos inválidos. É comum criá-los alterando um
+        algarismo de um CPF válido, e isso quase sempre funciona. Alteramos um
+        algarismo sorteado em um milhão de CPFs válidos:{" "}
+        <strong>1.747 continuaram válidos</strong>, cerca de 1 em 570. Invertendo
+        dois vizinhos diferentes, foram 1.325 em 898.940. Isso acontece porque os
+        restos 0 e 1 geram o mesmo dígito verificador, zero, e a conta perde a
+        capacidade de distinguir os dois.
+      </p>
+      <p>
+        Números sorteados sem cálculo nenhum também passam: em dois milhões de
+        sequências de onze algarismos, 20.158 eram CPFs válidos, perto do 1%
+        esperado para dois dígitos verificadores. Por isso, um caso de teste
+        negativo deve ser um valor fixo e conferido, nunca um sorteio que se supõe
+        inválido.
+      </p>
+
       <h2>Coerência entre campos e por que ela importa mais do que parece</h2>
       <p>
         Um registro brasileiro tem várias amarrações implícitas que nenhum

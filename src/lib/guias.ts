@@ -159,8 +159,8 @@ export const GUIDES: Guide[] = [
       "O CNPJ alfanumérico já está valendo para novas inscrições. Veja o que mudou na prática, como fica o cálculo do dígito verificador com letras, o exemplo oficial resolvido e o checklist de adequação para sistemas legados.",
     tag: "Regras",
     published: "2026-08-31",
-    updated: "2026-09-14",
-    minutes: 11,
+    updated: "2026-12-26",
+    minutes: 14,
     related: [
       { href: "/", label: "Gerador de CNPJ" },
       { href: "/gerador-de-empresas", label: "Gerador de Empresas" },
@@ -255,7 +255,7 @@ export const GUIDES: Guide[] = [
       "Implementação comentada de validadores de CPF e CNPJ em JavaScript e TypeScript: normalização da entrada, cálculo dos dígitos verificadores, suporte ao CNPJ alfanumérico, testes unitários e as pegadinhas que quebram validadores em produção.",
     tag: "Código",
     published: BATCH_2,
-    updated: BATCH_2,
+    updated: "2026-12-26",
     minutes: 13,
     related: [
       { href: "/gerador-de-cpf", label: "Gerador de CPF" },
@@ -451,8 +451,8 @@ export const GUIDES: Guide[] = [
       "Estratégia por camada de teste, Faker em JavaScript, Python e Java, factories, seeds reproduzíveis, coerência entre UF, CPF, CEP e DDD, e os casos-limite que toda massa de dados brasileira precisa cobrir.",
     tag: "Dados de teste",
     published: BATCH_2,
-    updated: BATCH_2,
-    minutes: 13,
+    updated: "2026-12-26",
+    minutes: 15,
     related: [
       { href: "/gerador-de-pessoas", label: "Gerador de Pessoas" },
       { href: "/gerador-de-empresas", label: "Gerador de Empresas" },
@@ -486,8 +486,8 @@ export const GUIDES: Guide[] = [
       "Aceitar dígitos repetidos, errar o tratamento do resto 10, gravar o documento como número, usar regex só numérica depois do CNPJ alfanumérico, rejeitar RG de outro estado: cada erro com sintoma, causa, teste de reprodução e correção.",
     tag: "Erros comuns",
     published: BATCH_2,
-    updated: BATCH_2,
-    minutes: 11,
+    updated: "2026-12-26",
+    minutes: 13,
     related: [
       { href: "/gerador-de-cpf", label: "Gerador de CPF" },
       { href: "/gerador-de-cnh", label: "Gerador de CNH" },
@@ -497,7 +497,12 @@ export const GUIDES: Guide[] = [
         label: "Módulo 11 explicado",
       },
     ],
-    sources: [SOURCE.manualDvCnpj, SOURCE.faqCnpjAlfanumerico, SOURCE.decretoCin],
+    sources: [
+      SOURCE.manualDvCnpj,
+      SOURCE.faqCnpjAlfanumerico,
+      SOURCE.decretoCin,
+      SOURCE.leiEireli,
+    ],
   },
   {
     slug: "cpf-cnpj-inscricao-estadual-mei-diferencas",
