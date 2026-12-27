@@ -18,9 +18,9 @@ import { MAX_BATCH_SIZE } from "@/lib/pessoa";
 import { SITE_NAME } from "@/lib/site";
 import { faqJsonLd, toolJsonLd } from "@/lib/structured-data";
 
-const PAGE_TITLE = "Gerador de Pessoas — ficha fictícia coerente por estado";
+const PAGE_TITLE = "Gerador de Pessoas com CPF, RG, CEP e endereço";
 const PAGE_DESCRIPTION =
-  "Gere fichas de pessoas fictícias com CPF, e-mail, telefone e endereço coerentes com a UF escolhida, mais RG no padrão SSP-SP. E-mails em domínios que não recebem mensagem e exportação em JSON ou XML.";
+  "Gere pessoas fictícias para testes: nome, CPF, RG, data de nascimento, nome da mãe, e-mail, celular, CEP e endereço. Escolha o estado, gere até 25 fichas e exporte em JSON ou XML.";
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,
@@ -104,7 +104,7 @@ export default function GeradorDePessoas() {
       <SiteHeader
         active="pessoas"
         badge="Ficha coerente por estado"
-        heading="Gerador de Pessoas (ficha completa fictícia)"
+        heading="Gerador de Pessoas com CPF, RG, CEP e endereço"
         lead="Escolha o estado e receba uma ficha inteira — nome, CPF, RG, nascimento, nome da mãe, e-mail, telefone e endereço — com os campos amarrados entre si. Até 25 por vez, com exportação do lote em JSON ou XML."
       />
 

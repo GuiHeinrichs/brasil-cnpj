@@ -403,12 +403,12 @@ export const GUIDES: Guide[] = [
   {
     slug: "titulo-de-eleitor-estrutura-uf-zona-secao",
     title:
-      "Título de eleitor: estrutura do número, código da UF, zona e seção — e a exceção de SP e MG",
+      "Quantos números tem o título de eleitor? Os 12 dígitos explicados",
     description:
-      "Os doze dígitos do título explicados: sequencial, código da unidade federativa e os dois dígitos verificadores. Tabela completa dos códigos por estado, cálculo resolvido e a exceção do TSE que faz São Paulo e Minas Gerais divergirem.",
+      "O título de eleitor tem 12 números: 8 de inscrição, 2 do estado e 2 verificadores. Veja a tabela de códigos por estado, onde ficam zona e seção e como o cálculo é feito.",
     tag: "Eleitoral",
     published: BATCH_2,
-    updated: BATCH_2,
+    updated: "2026-12-26",
     minutes: 10,
     related: [
       {

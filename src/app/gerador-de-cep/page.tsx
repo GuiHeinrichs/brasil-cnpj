@@ -31,9 +31,9 @@ import { SITE_NAME } from "@/lib/site";
 import { faqJsonLd, toolJsonLd } from "@/lib/structured-data";
 
 const PAGE_TITLE =
-  "Gerador de CEP por estado — faixas dos Correios e localizador de UF";
+  "Gerador de CEP por estado para testes, em lote";
 const PAGE_DESCRIPTION =
-  "Gere CEPs de teste dentro da faixa oficial de cada estado, em lote. Descubra a UF de um CEP sem consultar API e aplique ou remova a máscara 00000-000.";
+  "Escolha o estado e gere CEPs de teste dentro da faixa oficial dos Correios, com ou sem máscara. Descubra também de qual estado é um CEP.";
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,

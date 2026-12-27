@@ -63,6 +63,12 @@ export default function Guide() {
   return (
     <ArticleLayout guide={guide}>
       <p>
+        <strong>O título de eleitor tem 12 números.</strong> Os oito primeiros
+        são a inscrição, os dois seguintes indicam o estado e os dois últimos são
+        dígitos verificadores. Zona e seção são informações separadas: aparecem no
+        documento, mas não fazem parte desses 12 números.
+      </p>
+      <p>
         O número do título de eleitor quase sempre aparece em três blocos de
         quatro dígitos — <code>1234 5678 2097</code> — e esse agrupamento não
         corresponde aos campos internos do número. Os campos têm oito, dois e
